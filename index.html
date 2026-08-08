@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="theme-color" content="#0f1e33" />
+<title>Praise Through the Day &middot; Cornerstone</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0f1e33; --panel:#15294a; --gold:#e3bd5a; --gold-soft:#f0d692;
+    --verd:#3f9d90; --verd-soft:#5cc0b2; --cream:#f5efe0; --cream-dim:#d8d2c2; --line:#26436b;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    min-height:100vh;
+    background:radial-gradient(1200px 600px at 50% -10%, #1b3a63 0%, var(--navy) 55%), var(--navy);
+    color:var(--cream); font-family:'Inter',system-ui,sans-serif;
+    display:flex; flex-direction:column; align-items:center; padding:22px 16px 40px; overflow-x:hidden;
+  }
+  .wrap{width:100%;max-width:520px;}
+  .eyebrow{font-family:'Saira Condensed',sans-serif;letter-spacing:.28em;text-transform:uppercase;font-size:12px;color:var(--verd-soft);text-align:center;margin:2px 0 6px;}
+  h1{font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:28px;letter-spacing:.02em;text-align:center;margin:0 0 4px;color:var(--cream);}
+  .verse{font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:15px;line-height:1.5;color:var(--gold-soft);text-align:center;max-width:440px;margin:0 auto 18px;}
+  .verse span{display:block;font-style:normal;font-family:'Saira Condensed',sans-serif;letter-spacing:.18em;text-transform:uppercase;font-size:11px;color:var(--verd-soft);margin-top:6px;}
+  .card{background:linear-gradient(180deg,#173059 0%, #12254380 100%);border:1px solid var(--line);border-radius:20px;padding:22px 20px;box-shadow:0 18px 50px -20px #00000090;}
+  .clock{font-family:'Saira Condensed',sans-serif;font-weight:600;text-align:center;line-height:1;}
+  .clock .time{font-size:60px;letter-spacing:.01em;color:var(--cream);}
+  .clock .ampm{font-size:20px;color:var(--gold);margin-left:6px;}
+  .clock .date{font-size:14px;color:var(--cream-dim);letter-spacing:.14em;text-transform:uppercase;margin-top:6px;font-family:'Saira Condensed',sans-serif;}
+  .status{text-align:center;margin:16px 0 4px;font-size:14px;color:var(--cream-dim);}
+  .status b{color:var(--gold-soft);font-weight:600;}
+  .btns{display:flex;gap:10px;margin-top:16px;}
+  .btn{flex:1;border:1px solid var(--line);background:#12254a;color:var(--cream);font-family:'Saira Condensed',sans-serif;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:14px;padding:14px 10px;border-radius:14px;cursor:pointer;transition:transform .08s ease,background .15s ease,border-color .15s ease;}
+  .btn:active{transform:scale(.97);}
+  .btn.gold{background:linear-gradient(180deg,#e9c874 0%, #c99a3a 100%);color:#2a1c05;border-color:#c99a3a;}
+  .btn.on{background:linear-gradient(180deg,#4bb3a4 0%, #2f7d72 100%);color:#04201c;border-color:#2f7d72;}
+  .btn.ghost{background:transparent;}
+  .gear{display:block;margin:18px auto 0;background:none;border:none;color:var(--cream-dim);font-family:'Saira Condensed',sans-serif;letter-spacing:.14em;text-transform:uppercase;font-size:12px;cursor:pointer;}
+  .panel{display:none;margin-top:16px;} .panel.show{display:block;}
+  .sectlabel{font-family:'Saira Condensed',sans-serif;letter-spacing:.16em;text-transform:uppercase;font-size:12px;color:var(--gold-soft);margin:18px 0 2px;border-top:1px solid var(--line);padding-top:14px;}
+  .field{margin:14px 0;}
+  .field label{display:block;font-family:'Saira Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;font-size:12px;color:var(--verd-soft);margin-bottom:6px;}
+  input[type=time],select,textarea,input[type=tel]{width:100%;background:#0e1f3b;border:1px solid var(--line);color:var(--cream);border-radius:12px;padding:12px;font-family:'Inter',sans-serif;font-size:15px;}
+  textarea{min-height:120px;resize:vertical;line-height:1.6;}
+  .row{display:flex;gap:12px;} .row .field{flex:1;}
+  .slider{width:100%;}
+  .toggles{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;}
+  .chip{border:1px solid var(--line);background:#0e1f3b;color:var(--cream-dim);padding:8px 12px;border-radius:999px;font-size:13px;cursor:pointer;font-family:'Saira Condensed',sans-serif;letter-spacing:.06em;}
+  .chip.active{background:var(--verd);color:#04201c;border-color:var(--verd);}
+  .tabs{display:flex;gap:8px;margin-top:4px;}
+  .tab{flex:1;text-align:center;border:1px solid var(--line);background:#0e1f3b;color:var(--cream-dim);padding:11px 8px;border-radius:12px;cursor:pointer;font-family:'Saira Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;font-size:13px;}
+  .tab.active{background:linear-gradient(180deg,#e9c874 0%, #c99a3a 100%);color:#2a1c05;border-color:#c99a3a;}
+  .hint{font-size:12px;color:var(--cream-dim);line-height:1.55;margin-top:6px;}
+  .miniBtn{border:1px solid var(--line);background:#12254a;color:var(--gold-soft);font-family:'Saira Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;font-size:12px;padding:9px 12px;border-radius:10px;cursor:pointer;margin-top:8px;}
+  .pinbox{display:none;margin-top:14px;text-align:center;} .pinbox.show{display:block;}
+  .pinbox input{max-width:160px;text-align:center;letter-spacing:.4em;font-size:20px;margin:8px auto;display:block;}
+  .recwrap{display:none;margin-top:8px;border-top:1px solid var(--line);padding-top:10px;} .recwrap.show{display:block;}
+  .recrow{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #1e3960;}
+  .recrow .txt{flex:1;font-size:13px;color:var(--cream);line-height:1.35;}
+  .recrow .st{font-size:11px;font-family:'Saira Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;min-width:46px;text-align:right;}
+  .st.saved{color:var(--verd-soft);} .st.none{color:var(--cream-dim);} .st.rec{color:#e8896a;}
+  .icoBtn{border:1px solid var(--line);background:#0e1f3b;color:var(--cream);border-radius:9px;font-size:12px;padding:7px 9px;cursor:pointer;font-family:'Saira Condensed',sans-serif;}
+  .icoBtn.recording{background:#7a2e22;border-color:#a13f2e;color:#ffd9cf;}
+  .foot{text-align:center;margin-top:26px;font-family:'Saira Condensed',sans-serif;letter-spacing:.22em;text-transform:uppercase;font-size:11px;color:var(--verd-soft);}
+  .foot span{display:block;color:var(--gold);margin-top:4px;letter-spacing:.3em;}
+  canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:50;}
+  .speaking{animation:pulse 1.1s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{text-shadow:0 0 0 transparent;}50%{text-shadow:0 0 26px #e3bd5a80;}}
+  @media (prefers-reduced-motion: reduce){.speaking{animation:none;}}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<div class="wrap">
+  <div class="eyebrow">Cornerstone Family</div>
+  <h1>Praise Through the Day</h1>
+  <p class="verse">Evening, and morning, and at noon, will I pray, and cry aloud: and he shall hear my voice.<span>Psalm 55:17 &middot; KJV</span></p>
+
+  <div class="card">
+    <div class="clock" id="clockWrap">
+      <div><span class="time" id="clockTime">--:--</span><span class="ampm" id="clockAmpm"></span></div>
+      <div class="date" id="clockDate"></div>
+    </div>
+
+    <div class="status" id="status">All moments are off</div>
+
+    <div class="btns">
+      <button class="btn" id="previewBtn">Preview</button>
+      <button class="btn gold" id="toggleBtn">Turn On</button>
+    </div>
+
+    <button class="gear" id="gearBtn">Settings &middot; Parent</button>
+
+    <div class="pinbox" id="pinbox">
+      <div class="hint">Enter parent PIN to open settings</div>
+      <input type="tel" id="pinInput" inputmode="numeric" maxlength="4" placeholder="----" />
+      <button class="btn ghost" id="pinBtn" style="max-width:180px;margin:0 auto;">Unlock</button>
+    </div>
+
+    <div class="panel" id="panel">
+
+      <div class="sectlabel" style="border-top:none;padding-top:0;">Choose a moment to edit</div>
+      <div class="tabs" id="momentTabs">
+        <div class="tab active" data-idx="0">Morning</div>
+        <div class="tab" data-idx="1">Afternoon</div>
+        <div class="tab" data-idx="2">Night</div>
+      </div>
+
+      <div class="toggles" style="margin-top:12px;">
+        <span class="chip" id="momentEnabled" data-role="momentEnabled">This moment: On</span>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label>Time</label>
+          <input type="time" id="momentTime" value="07:00" />
+        </div>
+        <div class="field">
+          <label>Days</label>
+          <div class="toggles" id="daysToggle" style="margin-top:0;">
+            <span class="chip" data-days="every">Every day</span>
+            <span class="chip active" data-days="week">Weekdays</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label id="linesLabel">What it says at this moment (one line at a time)</label>
+        <textarea id="lines"></textarea>
+        <button class="miniBtn" id="suggestBtn">+ Suggest a verse</button>
+        <div class="hint">Each line is spoken one after another. Add or change names and scriptures freely.</div>
+      </div>
+
+      <div class="sectlabel">Voice &amp; sound (applies to all moments)</div>
+
+      <div class="field">
+        <label>Whose voice</label>
+        <div class="toggles" id="sourceToggle" style="margin-top:0;">
+          <span class="chip active" data-src="device">One device voice</span>
+          <span class="chip" data-src="mine">My recordings</span>
+        </div>
+        <button class="miniBtn" id="recSetupBtn">Set up my voice for this moment &rsaquo;</button>
+        <div class="recwrap" id="recWrap"></div>
+        <div class="hint">Record yourself once and the app plays your real voice. Any line you skip uses the device voice. Recordings stay on this device only.</div>
+      </div>
+
+      <div class="field">
+        <label>Device voice (reads everything)</label>
+        <select id="voiceSelect"></select>
+        <div class="hint">Pick one voice and it reads morning, afternoon, and night. For a nicer one, download an <b>Enhanced / Premium</b> voice in your phone or tablet settings, then reload this page.</div>
+      </div>
+
+      <div class="row">
+        <div class="field"><label>Speed</label><input class="slider" type="range" id="rate" min="0.6" max="1.2" step="0.05" value="0.92" /></div>
+        <div class="field"><label>Pitch</label><input class="slider" type="range" id="pitch" min="0.7" max="1.4" step="0.05" value="1.0" /></div>
+      </div>
+
+      <div class="field">
+        <label>Extras</label>
+        <div class="toggles">
+          <span class="chip active" data-opt="chime">Gentle chime first</span>
+          <span class="chip active" data-opt="confetti">Confetti</span>
+          <span class="chip active" data-opt="wake">Keep screen awake</span>
+          <span class="chip" data-opt="freshVerse">Add a fresh verse each time</span>
+        </div>
+      </div>
+
+      <div class="btns">
+        <button class="btn ghost" id="testBtn">Test in 5 sec</button>
+        <button class="btn on" id="saveBtn">Save</button>
+      </div>
+      <div class="hint" style="margin-top:12px;">To use as a real alarm: leave a phone or tablet plugged in with the screen on and this page open. Browsers pause alarms when the screen sleeps or the tab is in the background.</div>
+    </div>
+  </div>
+
+  <div class="foot">Glory to God alone<span>AMHG</span></div>
+</div>
+
+<script>
+/* ---------- Praise Through the Day (ES5) ---------- */
+var STORE = "cornerstone_praise_day_v1";
+var PIN = "2020";
+
+var VERSES = [
+  "This is the day which the LORD hath made; we will rejoice and be glad in it.",
+  "It is of the LORD's mercies that we are not consumed, because his compassions fail not.",
+  "They are new every morning: great is thy faithfulness.",
+  "My voice shalt thou hear in the morning, O LORD.",
+  "The LORD is my strength and my shield; my heart trusted in him, and I am helped.",
+  "O give thanks unto the LORD; for he is good: for his mercy endureth for ever.",
+  "I will bless the LORD at all times: his praise shall continually be in my mouth.",
+  "Let every thing that hath breath praise the LORD.",
+  "In every thing give thanks: for this is the will of God concerning you.",
+  "The joy of the LORD is your strength.",
+  "They that wait upon the LORD shall renew their strength.",
+  "Thou wilt keep him in perfect peace, whose mind is stayed on thee.",
+  "The LORD is my light and my salvation; whom shall I fear?",
+  "I can do all things through Christ which strengtheneth me.",
+  "Trust in the LORD with all thine heart.",
+  "The LORD bless thee, and keep thee.",
+  "Rejoice in the Lord alway: and again I say, Rejoice.",
+  "Because thy lovingkindness is better than life, my lips shall praise thee.",
+  "Sing unto the LORD a new song; sing unto the LORD, all the earth.",
+  "The LORD is good, a strong hold in the day of trouble.",
+  "I will praise thee; for I am fearfully and wonderfully made.",
+  "This is my commandment, That ye love one another.",
+  "The LORD shall preserve thy going out and thy coming in.",
+  "I will both lay me down in peace, and sleep: for thou, LORD, only makest me dwell in safety.",
+  "He giveth his beloved sleep.",
+  "The LORD is my shepherd; I shall not want."
+];
+
+function defaultMoments(){
+  return [
+    { id:"morning", label:"Morning", time:"07:00", days:"week", enabled:true,
+      lines:["Good morning, Jesus.","Good morning, Lord.","Good morning, Anu.","Good morning, Dominion.","This is the day the Lord has made.","Let us rejoice and be glad in it."] },
+    { id:"afternoon", label:"Afternoon", time:"15:30", days:"week", enabled:true,
+      lines:["Welcome home, Anu.","Welcome home, Dominion.","Thank You, Jesus, for a good day.","The LORD shall preserve thy going out and thy coming in."] },
+    { id:"night", label:"Night", time:"20:00", days:"every", enabled:true,
+      lines:["The LORD is my shepherd; I shall not want.","I will both lay me down in peace, and sleep: for thou, LORD, only makest me dwell in safety.","He giveth his beloved sleep.","Good night, Anu. Good night, Dominion. Jesus loves you."] }
+  ];
+}
+
+var state = {
+  moments: [], voiceURI:"", rate:0.92, pitch:1.0,
+  chime:true, confetti:true, wake:true, freshVerse:false,
+  voiceSource:"device", enabled:false
+};
+
+var current = 0;
+var audioUnlocked=false, audioCtx=null, wakeSentinel=null, firedKeys={};
+
+function $(id){ return document.getElementById(id); }
+function two(n){ return (n<10?"0":"")+n; }
+function normKey(t){ return (t||"").toLowerCase().replace(/\s+/g," ").replace(/^\s+|\s+$/g,""); }
+function esc(s){ return (s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function trim(s){ return (s||"").replace(/^\s+|\s+$/g,""); }
+
+function load(){
+  try{ var raw=localStorage.getItem(STORE); if(raw){ var s=JSON.parse(raw); for(var k in s){ if(s.hasOwnProperty(k)){ state[k]=s[k]; } } } }catch(e){}
+  if(!state.moments || !state.moments.length){ state.moments=defaultMoments(); }
+}
+function save(){ try{ localStorage.setItem(STORE,JSON.stringify(state)); }catch(e){} }
+
+/* ---------- IndexedDB (voice clips) ---------- */
+var db=null;
+function openDB(cb){
+  if(!("indexedDB" in window)){ if(cb)cb(); return; }
+  var req=indexedDB.open("praiseDayDB",1);
+  req.onupgradeneeded=function(e){ var d=e.target.result; if(!d.objectStoreNames.contains("clips")){ d.createObjectStore("clips"); } };
+  req.onsuccess=function(e){ db=e.target.result; if(cb)cb(); };
+  req.onerror=function(){ if(cb)cb(); };
+}
+function putClip(key,blob,cb){ if(!db){if(cb)cb();return;} try{ var tx=db.transaction("clips","readwrite"); tx.objectStore("clips").put(blob,key); tx.oncomplete=function(){if(cb)cb();}; tx.onerror=function(){if(cb)cb();}; }catch(e){ if(cb)cb(); } }
+function getClip(key,cb){ if(!db){cb(null);return;} try{ var tx=db.transaction("clips","readonly"); var r=tx.objectStore("clips").get(key); r.onsuccess=function(){cb(r.result||null);}; r.onerror=function(){cb(null);}; }catch(e){ cb(null); } }
+function delClip(key,cb){ if(!db){if(cb)cb();return;} try{ var tx=db.transaction("clips","readwrite"); tx.objectStore("clips").delete(key); tx.oncomplete=function(){if(cb)cb();}; }catch(e){ if(cb)cb(); } }
+
+/* ---------- clock + scheduling ---------- */
+function tick(){
+  var now=new Date();
+  var h=now.getHours(), m=now.getMinutes();
+  var ampm=h>=12?"PM":"AM"; var h12=h%12; if(h12===0){h12=12;}
+  $("clockTime").textContent=h12+":"+two(m);
+  $("clockAmpm").textContent=ampm;
+  var days=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  var months=["January","February","March","April","May","June","July","August","September","October","November","December"];
+  $("clockDate").textContent=days[now.getDay()]+" \u00b7 "+months[now.getMonth()]+" "+now.getDate();
+  checkAlarms(now);
+}
+function momentDayOk(mo, dow){ if(mo.days==="every"){ return true; } return dow>=1 && dow<=5; }
+function checkAlarms(now){
+  if(!state.enabled){ return; }
+  var i;
+  for(i=0;i<state.moments.length;i++){
+    var mo=state.moments[i];
+    if(!mo.enabled){ continue; }
+    var p=mo.time.split(":"); var th=parseInt(p[0],10), tm=parseInt(p[1],10);
+    if(now.getHours()===th && now.getMinutes()===tm && now.getSeconds()<2){
+      if(!momentDayOk(mo, now.getDay())){ continue; }
+      var key=mo.id+"|"+now.getFullYear()+"-"+now.getMonth()+"-"+now.getDate()+"-"+th+"-"+tm;
+      if(firedKeys[key]){ continue; }
+      firedKeys[key]=true;
+      fireMoment(mo);
+    }
+  }
+}
+function nextOccurrence(mo, from){
+  var p=mo.time.split(":"); var th=parseInt(p[0],10), tm=parseInt(p[1],10);
+  var addDays;
+  for(addDays=0; addDays<8; addDays++){
+    var d=new Date(from.getFullYear(), from.getMonth(), from.getDate()+addDays, th, tm, 0, 0);
+    if(d.getTime() < from.getTime()){ continue; }
+    if(momentDayOk(mo, d.getDay())){ return d; }
+  }
+  return null;
+}
+function computeNext(){
+  var now=new Date(); var best=null, bestMo=null; var i;
+  for(i=0;i<state.moments.length;i++){
+    var mo=state.moments[i]; if(!mo.enabled){ continue; }
+    var d=nextOccurrence(mo, now);
+    if(d && (!best || d.getTime()<best.getTime())){ best=d; bestMo=mo; }
+  }
+  return best ? { when:best, mo:bestMo } : null;
+}
+
+/* ---------- device speech ---------- */
+var voices=[];
+function loadVoices(){
+  if(!("speechSynthesis" in window)){ return; }
+  voices=window.speechSynthesis.getVoices()||[];
+  var sel=$("voiceSelect"); sel.innerHTML=""; var i,opt,best=-1;
+  for(i=0;i<voices.length;i++){
+    opt=document.createElement("option"); opt.value=voices[i].voiceURI;
+    opt.textContent=voices[i].name+" ("+voices[i].lang+")"; sel.appendChild(opt);
+    var nm=(voices[i].name||"").toLowerCase(), ln=(voices[i].lang||"").toLowerCase();
+    if(state.voiceURI && voices[i].voiceURI===state.voiceURI){ best=i; }
+    else if(best<0 && ln.indexOf("en")===0 && (nm.indexOf("enhanced")>-1||nm.indexOf("premium")>-1||nm.indexOf("google")>-1||nm.indexOf("samantha")>-1||nm.indexOf("ava")>-1)){ best=i; }
+  }
+  if(best<0){ best=0; }
+  if(voices.length){ sel.selectedIndex=best; state.voiceURI=voices[best].voiceURI; }
+}
+function pickVoice(){ var i; for(i=0;i<voices.length;i++){ if(voices[i].voiceURI===state.voiceURI){ return voices[i]; } } return voices.length?voices[0]:null; }
+function ttsLine(text,cb){
+  if(!("speechSynthesis" in window)){ if(cb)cb(); return; }
+  var u=new SpeechSynthesisUtterance(text); var v=pickVoice(); if(v){ u.voice=v; }
+  u.rate=Number(state.rate); u.pitch=Number(state.pitch);
+  u.onend=function(){ if(cb)cb(); }; u.onerror=function(){ if(cb)cb(); };
+  window.speechSynthesis.speak(u);
+}
+
+/* ---------- audio unlock + chime ---------- */
+function ensureAudio(){
+  if(audioUnlocked){ if(audioCtx&&audioCtx.state==="suspended"){audioCtx.resume();} return; }
+  try{
+    var Ctx=window.AudioContext||window.webkitAudioContext; if(Ctx){ audioCtx=new Ctx(); }
+    audioUnlocked=true;
+    if("speechSynthesis" in window){ var s=new SpeechSynthesisUtterance(" "); s.volume=0; window.speechSynthesis.speak(s); }
+  }catch(e){}
+}
+function playChime(cb){
+  if(!audioCtx){ if(cb)cb(); return; }
+  try{
+    if(audioCtx.state==="suspended"){ audioCtx.resume(); }
+    var notes=[523.25,659.25,783.99]; var t0=audioCtx.currentTime; var i;
+    for(i=0;i<notes.length;i++){
+      var osc=audioCtx.createOscillator(), gain=audioCtx.createGain();
+      osc.type="sine"; osc.frequency.value=notes[i]; var start=t0+i*0.18;
+      gain.gain.setValueAtTime(0.0001,start);
+      gain.gain.exponentialRampToValueAtTime(0.22,start+0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001,start+0.9);
+      osc.connect(gain); gain.connect(audioCtx.destination); osc.start(start); osc.stop(start+0.95);
+    }
+    setTimeout(function(){ if(cb)cb(); },700);
+  }catch(e){ if(cb)cb(); }
+}
+
+/* ---------- recorded clip playback ---------- */
+function playBlob(blob,cb){
+  ensureAudio();
+  if(!audioCtx){ if(cb)cb(); return; }
+  var fr=new FileReader();
+  fr.onload=function(){
+    try{
+      audioCtx.decodeAudioData(fr.result, function(buf){
+        var src=audioCtx.createBufferSource(); src.buffer=buf; src.connect(audioCtx.destination);
+        src.onended=function(){ if(cb)cb(); }; src.start(0);
+      }, function(){ if(cb)cb(); });
+    }catch(e){ if(cb)cb(); }
+  };
+  fr.onerror=function(){ if(cb)cb(); };
+  fr.readAsArrayBuffer(blob);
+}
+
+/* ---------- build + fire ---------- */
+function buildSpeakLines(mo){
+  var out=mo.lines.slice(0);
+  if(state.freshVerse){
+    var now=new Date(); var start=new Date(now.getFullYear(),0,0);
+    var doy=Math.floor((now.getTime()-start.getTime())/86400000);
+    out.push(VERSES[doy % VERSES.length]);
+  }
+  return out;
+}
+function speakSequence(lines){
+  var wrap=$("clockWrap"); wrap.className="clock speaking"; var i=0;
+  function step(){
+    if(i>=lines.length){ wrap.className="clock"; return; }
+    var line=lines[i]; i++;
+    if(state.voiceSource==="mine"){
+      getClip(normKey(line), function(blob){ if(blob){ playBlob(blob,step); } else { ttsLine(line,step); } });
+    }else{ ttsLine(line,step); }
+  }
+  step();
+}
+function fireMoment(mo){
+  ensureAudio();
+  if(state.confetti){ burstConfetti(); }
+  var lines=buildSpeakLines(mo);
+  if(state.chime){ playChime(function(){ speakSequence(lines); }); } else { speakSequence(lines); }
+}
+
+/* ---------- confetti ---------- */
+var cvs,ctx2,parts=[],animId=null;
+function setupCanvas(){ cvs=$("confetti"); ctx2=cvs.getContext("2d"); resizeCanvas(); window.addEventListener("resize",resizeCanvas); }
+function resizeCanvas(){ if(!cvs){return;} cvs.width=window.innerWidth; cvs.height=window.innerHeight; }
+function burstConfetti(){
+  var colors=["#e3bd5a","#f0d692","#3f9d90","#5cc0b2","#f5efe0"]; var i;
+  for(i=0;i<120;i++){ parts.push({x:Math.random()*cvs.width,y:-20-Math.random()*cvs.height*0.3,w:6+Math.random()*6,h:8+Math.random()*8,vy:2+Math.random()*3.5,vx:-1.5+Math.random()*3,rot:Math.random()*6.28,vr:-0.2+Math.random()*0.4,c:colors[Math.floor(Math.random()*colors.length)],life:0}); }
+  if(!animId){ animId=requestAnimationFrame(drawConfetti); }
+}
+function drawConfetti(){
+  ctx2.clearRect(0,0,cvs.width,cvs.height); var i,p,alive=0;
+  for(i=0;i<parts.length;i++){ p=parts[i]; if(p.life>260){continue;} alive++; p.life++; p.x+=p.vx; p.y+=p.vy; p.rot+=p.vr; p.vy+=0.02;
+    ctx2.save(); ctx2.translate(p.x,p.y); ctx2.rotate(p.rot); ctx2.fillStyle=p.c; ctx2.fillRect(-p.w/2,-p.h/2,p.w,p.h); ctx2.restore(); }
+  if(alive>0){ animId=requestAnimationFrame(drawConfetti); } else { parts=[]; animId=null; ctx2.clearRect(0,0,cvs.width,cvs.height); }
+}
+
+/* ---------- wake lock ---------- */
+function requestWake(){ if(!state.wake||!state.enabled){return;} if("wakeLock" in navigator){ navigator.wakeLock.request("screen").then(function(s){ wakeSentinel=s; }).catch(function(){}); } }
+function releaseWake(){ if(wakeSentinel){ try{ wakeSentinel.release(); }catch(e){} wakeSentinel=null; } }
+document.addEventListener("visibilitychange",function(){ if(document.visibilityState==="visible"){ requestWake(); } });
+
+/* ---------- recording ---------- */
+var mediaRec=null, recChunks=[], recKey=null, recStream=null, recBtnEl=null;
+function micSupported(){ return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder); }
+function startRec(key,btn){
+  if(!micSupported()){ btn.textContent="No mic"; return; }
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+    recStream=stream; recChunks=[]; recKey=key; recBtnEl=btn;
+    mediaRec=new MediaRecorder(stream);
+    mediaRec.ondataavailable=function(e){ if(e.data&&e.data.size){ recChunks.push(e.data); } };
+    mediaRec.onstop=function(){
+      var type=(recChunks[0]&&recChunks[0].type)||"audio/webm";
+      var blob=new Blob(recChunks,{type:type});
+      putClip(recKey,blob,function(){ renderRecRows(); });
+      stopStream();
+    };
+    mediaRec.start(); btn.textContent="Stop"; btn.className="icoBtn recording";
+  }).catch(function(){ btn.textContent="Denied"; });
+}
+function stopRec(){ if(mediaRec && mediaRec.state!=="inactive"){ mediaRec.stop(); } }
+function stopStream(){ if(recStream){ var t=recStream.getTracks(); var i; for(i=0;i<t.length;i++){ t[i].stop(); } recStream=null; } }
+
+function currentLinesArray(){
+  var raw=$("lines").value.split("\n"); var out=[]; var i,ln;
+  for(i=0;i<raw.length;i++){ ln=trim(raw[i]); if(ln.length){ out.push(ln); } }
+  return out;
+}
+function renderRecRows(){
+  var wrap=$("recWrap"); var lines=currentLinesArray();
+  if(!lines.length){ wrap.innerHTML="<div class='hint'>Add lines first, then set up recordings.</div>"; return; }
+  var html=""; var i;
+  for(i=0;i<lines.length;i++){
+    html+="<div class='recrow' data-key='"+esc(normKey(lines[i]))+"'>"
+        + "<div class='txt'>"+esc(lines[i])+"</div>"
+        + "<span class='st none' data-st>&mdash;</span>"
+        + "<button class='icoBtn' data-act='rec'>Rec</button>"
+        + "<button class='icoBtn' data-act='play'>Play</button>"
+        + "<button class='icoBtn' data-act='del'>&times;</button>"
+        + "</div>";
+  }
+  wrap.innerHTML=html;
+  var rows=wrap.querySelectorAll(".recrow");
+  for(i=0;i<rows.length;i++){ wireRow(rows[i]); }
+}
+function wireRow(rowEl){
+  var key=rowEl.getAttribute("data-key");
+  var stEl=rowEl.querySelector("[data-st]");
+  getClip(key,function(blob){ if(blob){ stEl.textContent="Saved"; stEl.className="st saved"; } else { stEl.textContent="\u2014"; stEl.className="st none"; } });
+  var recB=rowEl.querySelector("[data-act=rec]");
+  var playB=rowEl.querySelector("[data-act=play]");
+  var delB=rowEl.querySelector("[data-act=del]");
+  recB.onclick=function(){
+    ensureAudio();
+    if(mediaRec && mediaRec.state==="recording" && recBtnEl===recB){ stopRec(); return; }
+    if(mediaRec && mediaRec.state==="recording"){ stopRec(); }
+    stEl.textContent="Rec"; stEl.className="st rec"; startRec(key,recB);
+  };
+  playB.onclick=function(){ ensureAudio(); getClip(key,function(blob){ if(blob){ playBlob(blob,null); } }); };
+  delB.onclick=function(){ delClip(key,function(){ renderRecRows(); }); };
+}
+
+/* ---------- panel <-> state ---------- */
+function setChipGroup(sel,attr,val){ var c=document.querySelectorAll(sel+" .chip"); var i; for(i=0;i<c.length;i++){ c[i].className="chip"+(c[i].getAttribute(attr)===val?" active":""); } }
+function setOptChip(name,on){ var c=document.querySelector('.chip[data-opt="'+name+'"]'); if(c){ c.className="chip"+(on?" active":""); } }
+
+function readMomentFromPanel(){
+  var mo=state.moments[current];
+  mo.time=$("momentTime").value||"07:00";
+  mo.lines=currentLinesArray();
+  if(!mo.lines.length){ mo.lines=defaultMoments()[current].lines.slice(0); }
+}
+function writeMomentToPanel(){
+  var mo=state.moments[current];
+  $("momentTime").value=mo.time;
+  $("lines").value=mo.lines.join("\n");
+  setChipGroup("#daysToggle","data-days",mo.days);
+  var me=$("momentEnabled");
+  me.textContent="This moment: "+(mo.enabled?"On":"Off");
+  me.className="chip"+(mo.enabled?" active":"");
+  $("linesLabel").textContent="What "+mo.label.toLowerCase()+" says (one line at a time)";
+  if($("recWrap").className.indexOf("show")>-1){ renderRecRows(); }
+}
+function syncGlobal(){
+  $("rate").value=state.rate; $("pitch").value=state.pitch;
+  setChipGroup("#sourceToggle","data-src",state.voiceSource);
+  setOptChip("chime",state.chime); setOptChip("confetti",state.confetti);
+  setOptChip("wake",state.wake); setOptChip("freshVerse",state.freshVerse);
+}
+function selectMoment(idx){
+  readMomentFromPanel(); save();
+  current=idx;
+  var tabs=document.querySelectorAll("#momentTabs .tab"); var i;
+  for(i=0;i<tabs.length;i++){ tabs[i].className="tab"+(parseInt(tabs[i].getAttribute("data-idx"),10)===current?" active":""); }
+  writeMomentToPanel();
+}
+function readGlobalFromPanel(){
+  state.rate=Number($("rate").value); state.pitch=Number($("pitch").value);
+  if($("voiceSelect").value){ state.voiceURI=$("voiceSelect").value; }
+}
+
+/* ---------- status ---------- */
+function renderStatus(){
+  var st=$("status"), tb=$("toggleBtn");
+  if(!state.enabled){ st.textContent="All moments are off"; tb.textContent="Turn On"; tb.className="btn gold"; return; }
+  tb.textContent="Turn Off"; tb.className="btn on";
+  var nx=computeNext();
+  if(!nx){ st.textContent="On, but every moment is switched off"; return; }
+  var d=nx.when; var h=d.getHours(), m=d.getMinutes(); var ap=h>=12?"PM":"AM"; var h12=h%12; if(h12===0){h12=12;}
+  var now=new Date();
+  var sameDay=(d.getFullYear()===now.getFullYear()&&d.getMonth()===now.getMonth()&&d.getDate()===now.getDate());
+  var days=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  var whenWord=sameDay?"today":days[d.getDay()];
+  st.innerHTML="Next: <b>"+nx.mo.label+"</b> at <b>"+h12+":"+two(m)+" "+ap+"</b> ("+whenWord+")";
+}
+
+/* ---------- wire ---------- */
+function wire(){
+  document.addEventListener("click",ensureAudio,false);
+  document.addEventListener("touchstart",ensureAudio,false);
+
+  $("previewBtn").onclick=function(){ ensureAudio(); readMomentFromPanel(); readGlobalFromPanel(); fireMoment(state.moments[current]); };
+
+  $("toggleBtn").onclick=function(){ ensureAudio(); state.enabled=!state.enabled; if(state.enabled){requestWake();}else{releaseWake();} save(); renderStatus(); };
+
+  $("gearBtn").onclick=function(){ var pn=$("panel"); if(pn.className.indexOf("show")>-1){ pn.className="panel"; return; } $("pinbox").className="pinbox show"; $("pinInput").focus(); };
+
+  $("pinBtn").onclick=function(){ if($("pinInput").value===PIN){ $("pinbox").className="pinbox"; $("pinInput").value=""; $("panel").className="panel show"; syncGlobal(); writeMomentToPanel(); } else { $("pinInput").value=""; $("pinInput").placeholder="wrong pin"; } };
+
+  $("saveBtn").onclick=function(){ readMomentFromPanel(); readGlobalFromPanel(); save(); renderStatus(); $("panel").className="panel"; $("status").innerHTML="Saved \u2713"; setTimeout(renderStatus,1200); };
+
+  $("testBtn").onclick=function(){ ensureAudio(); readMomentFromPanel(); readGlobalFromPanel(); var n=5; $("testBtn").textContent="5..."; var iv=setInterval(function(){ n--; if(n<=0){ clearInterval(iv); $("testBtn").textContent="Test in 5 sec"; fireMoment(state.moments[current]); } else { $("testBtn").textContent=n+"..."; } },1000); };
+
+  $("suggestBtn").onclick=function(){ var v=VERSES[Math.floor(Math.random()*VERSES.length)]; var ta=$("lines"); var cur=ta.value.replace(/\s+$/,""); ta.value=cur+(cur?"\n":"")+v; };
+
+  $("recSetupBtn").onclick=function(){ var w=$("recWrap"); if(w.className.indexOf("show")>-1){ w.className="recwrap"; return; } w.className="recwrap show"; renderRecRows(); };
+
+  $("momentEnabled").onclick=function(){ var mo=state.moments[current]; mo.enabled=!mo.enabled; writeMomentToPanel(); save(); };
+
+  var i;
+  var tabs=document.querySelectorAll("#momentTabs .tab");
+  for(i=0;i<tabs.length;i++){ tabs[i].onclick=function(){ selectMoment(parseInt(this.getAttribute("data-idx"),10)); }; }
+
+  var dchips=document.querySelectorAll("#daysToggle .chip");
+  for(i=0;i<dchips.length;i++){ dchips[i].onclick=function(){ state.moments[current].days=this.getAttribute("data-days"); setChipGroup("#daysToggle","data-days",state.moments[current].days); save(); }; }
+
+  var schips=document.querySelectorAll("#sourceToggle .chip");
+  for(i=0;i<schips.length;i++){ schips[i].onclick=function(){ state.voiceSource=this.getAttribute("data-src"); setChipGroup("#sourceToggle","data-src",state.voiceSource); save(); }; }
+
+  var ochips=document.querySelectorAll(".chip[data-opt]");
+  for(i=0;i<ochips.length;i++){ ochips[i].onclick=function(){ var n=this.getAttribute("data-opt"); state[n]=!state[n]; setOptChip(n,state[n]); if(n==="wake"){ if(state.wake&&state.enabled){requestWake();}else{releaseWake();} } save(); }; }
+
+  $("voiceSelect").onchange=function(){ state.voiceURI=this.value; save(); };
+}
+
+/* ---------- init ---------- */
+function init(){
+  load(); setupCanvas(); wire(); openDB(function(){});
+  if("speechSynthesis" in window){ loadVoices(); window.speechSynthesis.onvoiceschanged=loadVoices; }
+  syncGlobal(); writeMomentToPanel(); renderStatus(); tick(); setInterval(tick,1000);
+  if(state.enabled){ requestWake(); }
+}
+init();
+</script>
+</body>
+</html>
